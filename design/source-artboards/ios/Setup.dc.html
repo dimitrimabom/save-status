@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Add your statuses</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit}
+.ss{--bg:#F5F7F6;--sf:#FFFFFF;--sf2:#E8F2EC;--tx:#18221C;--tx2:#68746D;--tx3:#A0AAA4;--pr:#168C55;--prs:#127A4A;--on:#FFFFFF;--forest:#142D24;--ln:#DCE4DF;--err:#BA1A1A;--warn:#E5A000;--info:#3278B7;--fill:rgba(118,128,122,.12);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tx);background:var(--bg);-webkit-font-smoothing:antialiased}
+.ss.dark{--bg:#050807;--sf:#0C1210;--sf2:#132019;--tx:#E6EEE9;--tx2:#97A59D;--tx3:#55625B;--pr:#4CC08A;--prs:#4CC08A;--on:#06261A;--forest:#030504;--ln:#1B2621;--err:#FFB4AB;--warn:#F5C451;--info:#9CC9F5;--fill:rgba(160,175,166,.12)}
+.hd{font-family:Manrope,Inter,system-ui,sans-serif;letter-spacing:-0.01em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 24px;border-radius:999px;border:0;font:600 15px/1 Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap;box-sizing:border-box}
+.bp{background:var(--prs);color:var(--on)}
+.bs{background:var(--sf2);color:var(--tx)}
+.bo{background:transparent;color:var(--tx);border:1px solid var(--ln)}
+.bt{background:transparent;color:var(--prs);padding:0 12px}
+.ib{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:999px;border:0;background:transparent;color:var(--tx);cursor:pointer;padding:0;text-decoration:none;flex:none}
+.chip{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:8px;border:1px solid var(--ln);background:var(--sf);color:var(--tx);font:500 14px/1 Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.chip.on{background:var(--sf2);border-color:var(--sf2);font-weight:600}
+.card{background:var(--sf);border-radius:16px;border:1px solid var(--ln)}
+.tile{position:relative;display:block;overflow:hidden;aspect-ratio:3/4;text-decoration:none;border:0;padding:0;cursor:pointer;width:100%;box-sizing:border-box}
+.tg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.bdg{position:absolute;width:22px;height:22px;border-radius:999px;display:flex;align-items:center;justify-content:center;box-sizing:border-box}
+.dur{position:absolute;left:6px;bottom:6px;display:flex;align-items:center;gap:3px;height:20px;padding:0 7px 0 5px;border-radius:999px;background:rgba(10,16,13,.66);color:#fff;font:600 11px/1 Inter,system-ui,sans-serif}
+.cap{font:500 12px/16px Inter,system-ui,sans-serif;color:var(--tx2)}
+.sec{font:700 16px/24px Manrope,Inter,sans-serif;margin:0}
+.nv{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-decoration:none;color:var(--tx2);font:500 12px/16px Inter,system-ui,sans-serif}
+.nv .pill{width:56px;height:30px;border-radius:999px;display:flex;align-items:center;justify-content:center}
+.nv.on{color:var(--tx);font-weight:700}
+.nv.on .pill{background:var(--sf2)}
+.tb{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;padding-top:7px;text-decoration:none;color:var(--tx2);font:500 10.5px/12px Inter,system-ui,sans-serif}
+.tb.on{color:var(--prs);font-weight:600}
+.row{display:flex;align-items:center;gap:16px;min-height:56px;padding:8px 20px;box-sizing:border-box;text-decoration:none;color:var(--tx);background:transparent;border:0;width:100%;text-align:left;font:inherit}
+.rl{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.rt{font:400 16px/22px Inter,system-ui,sans-serif;color:var(--tx)}
+.rs{font:400 13px/18px Inter,system-ui,sans-serif;color:var(--tx2)}
+.lbl{font:600 13px/18px Inter,system-ui,sans-serif;color:var(--prs);margin:0;padding:16px 20px 4px}
+.sw{position:relative;width:52px;height:32px;border-radius:999px;border:0;padding:0;cursor:pointer;flex:none}
+.sw span{position:absolute;top:4px;width:24px;height:24px;border-radius:999px}
+.ig{background:var(--sf);border-radius:12px;overflow:hidden;margin:0 16px}
+.ir{display:flex;align-items:center;gap:12px;min-height:48px;padding:0 16px;box-sizing:border-box;text-decoration:none;color:var(--tx);font:400 16px/22px Inter,system-ui,sans-serif;width:100%;border:0;background:transparent;text-align:left}
+.ir + .ir{box-shadow:inset 0 0.5px 0 var(--ln)}
+.ih{font:500 13px/18px Inter,system-ui,sans-serif;color:var(--tx2);text-transform:uppercase;letter-spacing:.02em;margin:0;padding:22px 32px 7px}
+.if{font:400 13px/18px Inter,system-ui,sans-serif;color:var(--tx2);margin:0;padding:7px 32px 0}
+.ii{width:30px;height:30px;border-radius:7px;display:flex;align-items:center;justify-content:center;flex:none;color:#fff}
+@keyframes ssload{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}
+@keyframes ssshim{0%{opacity:.55}50%{opacity:1}100%{opacity:.55}}
+
+</style>
+</helmet>
+<div class="ss {{themeCls}}" style="position:relative;width:390px;height:844px;overflow:hidden;box-sizing:border-box;padding-top:54px;display:flex;flex-direction:column"><header style="flex:none;padding:12px 16px 0;display:flex;justify-content:flex-end"><a class="btn bt" href="Home.dc.html" style="height:44px;font-size:17px;font-weight:400">Not now</a></header>
+<main style="flex:1;display:flex;flex-direction:column;gap:20px;padding:4px 0 0">
+<div style="padding:0 20px"><h1 class="hd" style="margin:0;font-size:32px;line-height:38px;font-weight:800">Add your statuses</h1>
+<p style="margin:10px 0 0;font-size:16px;line-height:23px;color:var(--tx2);text-wrap:pretty">iPhone keeps WhatsApp's files private, so SAVE STATUS can't browse them. Instead, you send media here in a few taps.</p></div>
+<ol class="ig" style="list-style:none;padding:0;display:flex;flex-direction:column"><li style="display:flex;gap:14px;align-items:flex-start;padding:14px 16px">
+<span style="width:28px;height:28px;border-radius:999px;background:var(--sf2);color:var(--prs);font:700 14px/28px Inter,system-ui,sans-serif;text-align:center;flex:none">1</span>
+<span style="display:flex;flex-direction:column;gap:2px"><span style="font:600 16px/21px Inter,system-ui,sans-serif">Find the status in WhatsApp</span><span class="rs">Open the photo or video and use Share or Save where WhatsApp offers it.</span></span></li><li style="display:flex;gap:14px;align-items:flex-start;padding:14px 16px">
+<span style="width:28px;height:28px;border-radius:999px;background:var(--sf2);color:var(--prs);font:700 14px/28px Inter,system-ui,sans-serif;text-align:center;flex:none">2</span>
+<span style="display:flex;flex-direction:column;gap:2px"><span style="font:600 16px/21px Inter,system-ui,sans-serif">Send it to SAVE STATUS</span><span class="rs">In the share sheet, tap SAVE STATUS. Not listed? Scroll the app row and tap More to turn it on.</span></span></li><li style="display:flex;gap:14px;align-items:flex-start;padding:14px 16px">
+<span style="width:28px;height:28px;border-radius:999px;background:var(--sf2);color:var(--prs);font:700 14px/28px Inter,system-ui,sans-serif;text-align:center;flex:none">3</span>
+<span style="display:flex;flex-direction:column;gap:2px"><span style="font:600 16px/21px Inter,system-ui,sans-serif">Or import it here</span><span class="rs">Already in Photos or Files? Pick it straight from SAVE STATUS.</span></span></li></ol>
+<section class="ig" style="padding:16px;display:flex;gap:14px;align-items:flex-start">
+<span class="ii" style="background:#3278B7;width:36px;height:36px;border-radius:9px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v14H4zM4 16l5-5 4 4 2-2 5 5M15.5 9.5h.01"></path></svg></span>
+<div style="display:flex;flex-direction:column;gap:4px"><span style="font:600 16px/21px Inter,system-ui,sans-serif">Photos access</span>
+<span class="rs">iOS will ask next. Choose <strong style="color:var(--tx)">Limited Access</strong> to share only the items you pick.</span></div></section>
+</main>
+<footer style="display:flex;flex-direction:column;gap:10px;padding:16px 20px 42px;flex:none">
+<a class="btn bp" href="Import.dc.html" style="height:52px;border-radius:14px;font-size:17px">Import from Photos</a>
+<a class="btn bs" href="Import.dc.html" style="height:52px;border-radius:14px;font-size:17px">Browse Files</a></footer></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false,"section":"Theme"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { themeCls: (this.props.dark ?? false) ? 'dark' : '' };
+  }
+}
+</script>
+</body>
+</html>

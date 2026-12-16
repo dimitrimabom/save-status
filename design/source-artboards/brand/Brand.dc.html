@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Brand identity</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit}
+.ss{--bg:#F5F7F6;--sf:#FFFFFF;--sf2:#E8F2EC;--tx:#18221C;--tx2:#68746D;--tx3:#A0AAA4;--pr:#168C55;--prs:#127A4A;--on:#FFFFFF;--forest:#142D24;--ln:#DCE4DF;--err:#BA1A1A;--warn:#E5A000;--info:#3278B7;--fill:rgba(118,128,122,.12);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tx);background:var(--bg);-webkit-font-smoothing:antialiased}
+.ss.dark{--bg:#050807;--sf:#0C1210;--sf2:#132019;--tx:#E6EEE9;--tx2:#97A59D;--tx3:#55625B;--pr:#4CC08A;--prs:#4CC08A;--on:#06261A;--forest:#030504;--ln:#1B2621;--err:#FFB4AB;--warn:#F5C451;--info:#9CC9F5;--fill:rgba(160,175,166,.12)}
+.hd{font-family:Manrope,Inter,system-ui,sans-serif;letter-spacing:-0.01em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 24px;border-radius:999px;border:0;font:600 15px/1 Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap;box-sizing:border-box}
+.bp{background:var(--prs);color:var(--on)}
+.bs{background:var(--sf2);color:var(--tx)}
+.bo{background:transparent;color:var(--tx);border:1px solid var(--ln)}
+.bt{background:transparent;color:var(--prs);padding:0 12px}
+.ib{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:999px;border:0;background:transparent;color:var(--tx);cursor:pointer;padding:0;text-decoration:none;flex:none}
+.chip{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:8px;border:1px solid var(--ln);background:var(--sf);color:var(--tx);font:500 14px/1 Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.chip.on{background:var(--sf2);border-color:var(--sf2);font-weight:600}
+.card{background:var(--sf);border-radius:16px;border:1px solid var(--ln)}
+.tile{position:relative;display:block;overflow:hidden;aspect-ratio:3/4;text-decoration:none;border:0;padding:0;cursor:pointer;width:100%;box-sizing:border-box}
+.tg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.bdg{position:absolute;width:22px;height:22px;border-radius:999px;display:flex;align-items:center;justify-content:center;box-sizing:border-box}
+.dur{position:absolute;left:6px;bottom:6px;display:flex;align-items:center;gap:3px;height:20px;padding:0 7px 0 5px;border-radius:999px;background:rgba(10,16,13,.66);color:#fff;font:600 11px/1 Inter,system-ui,sans-serif}
+.cap{font:500 12px/16px Inter,system-ui,sans-serif;color:var(--tx2)}
+.sec{font:700 16px/24px Manrope,Inter,sans-serif;margin:0}
+.nv{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-decoration:none;color:var(--tx2);font:500 12px/16px Inter,system-ui,sans-serif}
+.nv .pill{width:56px;height:30px;border-radius:999px;display:flex;align-items:center;justify-content:center}
+.nv.on{color:var(--tx);font-weight:700}
+.nv.on .pill{background:var(--sf2)}
+.tb{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;padding-top:7px;text-decoration:none;color:var(--tx2);font:500 10.5px/12px Inter,system-ui,sans-serif}
+.tb.on{color:var(--prs);font-weight:600}
+.row{display:flex;align-items:center;gap:16px;min-height:56px;padding:8px 20px;box-sizing:border-box;text-decoration:none;color:var(--tx);background:transparent;border:0;width:100%;text-align:left;font:inherit}
+.rl{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.rt{font:400 16px/22px Inter,system-ui,sans-serif;color:var(--tx)}
+.rs{font:400 13px/18px Inter,system-ui,sans-serif;color:var(--tx2)}
+.lbl{font:600 13px/18px Inter,system-ui,sans-serif;color:var(--prs);margin:0;padding:16px 20px 4px}
+.sw{position:relative;width:52px;height:32px;border-radius:999px;border:0;padding:0;cursor:pointer;flex:none}
+.sw span{position:absolute;top:4px;width:24px;height:24px;border-radius:999px}
+.ig{background:var(--sf);border-radius:12px;overflow:hidden;margin:0 16px}
+.ir{display:flex;align-items:center;gap:12px;min-height:48px;padding:0 16px;box-sizing:border-box;text-decoration:none;color:var(--tx);font:400 16px/22px Inter,system-ui,sans-serif;width:100%;border:0;background:transparent;text-align:left}
+.ir + .ir{box-shadow:inset 0 0.5px 0 var(--ln)}
+.ih{font:500 13px/18px Inter,system-ui,sans-serif;color:var(--tx2);text-transform:uppercase;letter-spacing:.02em;margin:0;padding:22px 32px 7px}
+.if{font:400 13px/18px Inter,system-ui,sans-serif;color:var(--tx2);margin:0;padding:7px 32px 0}
+.ii{width:30px;height:30px;border-radius:7px;display:flex;align-items:center;justify-content:center;flex:none;color:#fff}
+img.lg-d{display:none}
+.ss.dark img.lg-l{display:none}
+.ss.dark img.lg-d{display:block}
+@keyframes ssload{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}
+@keyframes ssshim{0%{opacity:.55}50%{opacity:1}100%{opacity:.55}}
+
+</style>
+</helmet>
+<div class="ss {{themeCls}}" style="width:1440px;min-height:1420px;box-sizing:border-box;padding:72px;display:flex;flex-direction:column;gap:48px"><header style="display:flex;flex-direction:column;gap:10px;max-width:900px"><span style="font:600 13px/18px Inter,system-ui,sans-serif;letter-spacing:.08em;color:var(--prs)">00 — BRAND IDENTITY</span><h1 class="hd" style="margin:0;font-size:48px;line-height:56px;font-weight:800">SAVE STATUS</h1><p style="margin:0;font-size:18px;line-height:28px;color:var(--tx2);text-wrap:pretty">A minimalist, independent identity for a media utility. Keep what matters.</p></header>
+<div style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px">
+<div style="grid-column:span 7;height:520px;border-radius:28px;background:#142D24;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;color:#FFFFFF">
+<svg width="168" height="168" viewBox="0 0 64 64" role="img" aria-label="SAVE STATUS logo"><rect x="18" y="6" width="38" height="44" rx="10" fill="#4CC08A"></rect><rect x="8" y="14" width="38" height="44" rx="10" fill="#F5F7F6"></rect><path d="M19 14h16v21l-8-5.5-8 5.5z" fill="#142D24"></path></svg>
+<div style="display:flex;flex-direction:column;align-items:center;gap:10px"><span class="hd" style="font-size:44px;line-height:52px;font-weight:800;letter-spacing:.16em">SAVE STATUS</span><span style="font-size:20px;line-height:28px;color:#A9C7B6">Keep what matters.</span></div></div>
+<div style="grid-column:span 5;display:flex;flex-direction:column;gap:24px">
+<section class="card" style="flex:1;padding:24px;display:flex;flex-direction:column;gap:20px"><span style="font:600 12px/16px Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--tx2)">Application icon</span>
+<div style="display:flex;align-items:flex-end;gap:28px">
+<div style="display:flex;flex-direction:column;align-items:center;gap:8px"><div style="width:120px;height:120px;border-radius:27px;background:#142D24;display:flex;align-items:center;justify-content:center"><svg width="76" height="76" viewBox="0 0 64 64" aria-hidden="true"><rect x="18" y="6" width="38" height="44" rx="10" fill="#4CC08A"></rect><rect x="8" y="14" width="38" height="44" rx="10" fill="#F5F7F6"></rect><path d="M19 14h16v21l-8-5.5-8 5.5z" fill="#142D24"></path></svg></div><span class="cap">iOS · 1024 master</span></div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:8px"><div style="width:120px;height:120px;border-radius:999px;background:#142D24;display:flex;align-items:center;justify-content:center"><svg width="70" height="70" viewBox="0 0 64 64" aria-hidden="true"><rect x="18" y="6" width="38" height="44" rx="10" fill="#4CC08A"></rect><rect x="8" y="14" width="38" height="44" rx="10" fill="#F5F7F6"></rect><path d="M19 14h16v21l-8-5.5-8 5.5z" fill="#142D24"></path></svg></div><span class="cap">Android adaptive</span></div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:8px"><div style="width:60px;height:60px;border-radius:14px;background:#142D24;display:flex;align-items:center;justify-content:center"><svg width="38" height="38" viewBox="0 0 64 64" aria-hidden="true"><rect x="18" y="6" width="38" height="44" rx="10" fill="#4CC08A"></rect><rect x="8" y="14" width="38" height="44" rx="10" fill="#F5F7F6"></rect><path d="M19 14h16v21l-8-5.5-8 5.5z" fill="#142D24"></path></svg></div><span class="cap">60 pt</span></div><div style="display:flex;flex-direction:column;align-items:center;gap:8px"><div style="width:40px;height:40px;border-radius:9px;background:#142D24;display:flex;align-items:center;justify-content:center"><svg width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><rect x="18" y="6" width="38" height="44" rx="10" fill="#4CC08A"></rect><rect x="8" y="14" width="38" height="44" rx="10" fill="#F5F7F6"></rect><path d="M19 14h16v21l-8-5.5-8 5.5z" fill="#142D24"></path></svg></div><span class="cap">40 pt</span></div><div style="display:flex;flex-direction:column;align-items:center;gap:8px"><div style="width:29px;height:29px;border-radius:7px;background:#142D24;display:flex;align-items:center;justify-content:center"><svg width="19" height="19" viewBox="0 0 64 64" aria-hidden="true"><rect x="18" y="6" width="38" height="44" rx="10" fill="#4CC08A"></rect><rect x="8" y="14" width="38" height="44" rx="10" fill="#F5F7F6"></rect><path d="M19 14h16v21l-8-5.5-8 5.5z" fill="#142D24"></path></svg></div><span class="cap">29 pt</span></div></div>
+<p class="cap" style="margin:0;font-size:13px;line-height:19px">Adaptive icon: 108 dp canvas, mark inside the 66 dp safe zone. Monochrome layer uses the single-colour mark for themed icons.</p></section>
+<section class="card" style="padding:24px;display:flex;flex-direction:column;gap:16px"><span style="font:600 12px/16px Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--tx2)">Lockups</span>
+<div style="display:flex;align-items:center;gap:12px;padding:16px;border-radius:12px;background:var(--bg)"><svg width="40" height="40" viewBox="0 0 64 64" aria-hidden="true"><rect x="18" y="6" width="38" height="44" rx="10" fill="#168C55"></rect><rect x="8" y="14" width="38" height="44" rx="10" fill="#142D24"></rect><path d="M19 14h16v21l-8-5.5-8 5.5z" fill="#F5F7F6"></path></svg><span class="hd" style="font-size:22px;font-weight:800;letter-spacing:.14em;color:#142D24">SAVE STATUS</span></div>
+<div style="display:flex;align-items:center;gap:12px;padding:16px;border-radius:12px;background:#142D24"><svg width="40" height="40" viewBox="0 0 64 64" aria-hidden="true"><rect x="18" y="6" width="38" height="44" rx="10" fill="#4CC08A"></rect><rect x="8" y="14" width="38" height="44" rx="10" fill="#F5F7F6"></rect><path d="M19 14h16v21l-8-5.5-8 5.5z" fill="#142D24"></path></svg><span class="hd" style="font-size:22px;font-weight:800;letter-spacing:.14em;color:#FFFFFF">SAVE STATUS</span></div></section>
+</div></div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px">
+<section class="card" style="padding:24px;display:flex;flex-direction:column;gap:12px"><span style="font:600 12px/16px Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--tx2)">Concept</span>
+<p style="margin:0;font-size:15px;line-height:23px">Two offset cards stand for a collection of media. The bookmark cut into the front card marks something kept. Built on a 64-unit grid with 10-unit corners, echoing the app's card radii.</p></section>
+<section class="card" style="padding:24px;display:flex;flex-direction:column;gap:12px"><span style="font:600 12px/16px Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--tx2)">Clear space</span>
+<div style="display:flex;align-items:center;gap:20px"><div style="padding:16px;border:1px dashed var(--tx3);border-radius:8px"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><rect x="18" y="6" width="38" height="44" rx="10" fill="#168C55"></rect><rect x="8" y="14" width="38" height="44" rx="10" fill="#142D24"></rect><path d="M19 14h16v21l-8-5.5-8 5.5z" fill="#F5F7F6"></path></svg></div>
+<p style="margin:0;font-size:15px;line-height:23px">Keep a margin of at least the bookmark's width (¼ of the mark) on every side. Minimum size: 20 px.</p></div></section>
+<section class="card" style="padding:24px;display:flex;flex-direction:column;gap:12px"><span style="font:600 12px/16px Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--tx2)">Independence</span>
+<p style="margin:0;font-size:15px;line-height:23px">Never pair the mark with WhatsApp or Meta logos, speech-bubble shapes or WhatsApp's bright green. Source names appear as plain text with generic icons.</p></section>
+</div>
+<section class="card" style="padding:24px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:center">
+<div style="grid-column:span 4;display:flex;flex-direction:column;gap:10px"><span style="font:600 12px/16px Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--tx2)">Developer credit</span>
+<p style="margin:0;font-size:15px;line-height:23px">SAVE STATUS is developed by Altplus. The credit appears on the splash screen and at the bottom of Settings, always smaller than the SAVE STATUS mark and in its original colours.</p></div>
+<div style="grid-column:span 4;height:140px;border-radius:16px;background:#FFFFFF;border:1px solid var(--ln);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px"><span class="cap">Developed by</span><img src="/_blob/859ce73f6b1eb08b982a3c472f2f3f4a" alt="Altplus" style="display:block;height:36px;width:auto"></div>
+<div style="grid-column:span 4;height:140px;border-radius:16px;background:#142D24;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px"><span class="cap" style="color:#A9C7B6">Developed by</span><img src="/_blob/dab7deee459d443d52695096d9c97db7" alt="Altplus" style="display:block;height:36px;width:auto"></div>
+</section></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1420}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { themeCls: '' };
+  }
+}
+</script>
+</body>
+</html>

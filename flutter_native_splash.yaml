@@ -1,0 +1,12 @@
+# Only the front card of the mark, centred, at the size of the Flutter splash mark (128 dp). The
+# Flutter splash then animates the back card and the bookmark in, without anything moving.
+flutter_native_splash:
+  color: "#142D24"
+  image: "assets/splash/splash-mark.png"
+  android_12:
+    color: "#142D24"
+    icon_background_color: "#142D24"
+    image: "assets/splash/android12-splash-icon.png"
+  android: true
+  ios: true
+  web: false
