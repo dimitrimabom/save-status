@@ -1,6 +1,24 @@
+<p align="center">
+  <img src=".github/readme/banner.jpg" alt="Save Status, keep what matters" width="100%">
+</p>
+
 # Save Status
 
 Une app Android pour voir et enregistrer les statuts WhatsApp et WhatsApp Business directement dans la galerie du téléphone. Développée par **Altplus**, avec Flutter.
+
+**[Télécharger l'APK](https://github.com/dimitrimabom/save-status/releases/latest)**
+
+## Aperçu
+
+<p align="center">
+  <img src=".github/readme/01-statuts.jpg" alt="Tous les statuts dans une galerie" width="19%">
+  <img src=".github/readme/02-visionneuse.jpg" alt="Visionneuse avec zoom" width="19%">
+  <img src=".github/readme/03-selection.jpg" alt="Sélection multiple" width="19%">
+  <img src=".github/readme/04-telechargements.jpg" alt="Page Téléchargements" width="19%">
+  <img src=".github/readme/05-mode-sombre.jpg" alt="Mode sombre" width="19%">
+</p>
+
+<sub>Visuels issus des maquettes du projet.</sub>
 
 ## Fonctionnalités
 
