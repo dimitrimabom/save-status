@@ -287,6 +287,13 @@ class LibraryService {
     ];
   }
 
+  /// Drops received files the user does not want to keep. The originals are not touched.
+  void discardInbox(List<InboxItem> items) {
+    for (final i in items) {
+      _quietDelete(i.path);
+    }
+  }
+
   /// Copies a picked file (Photos / Files) into the inbox-free import path.
   SaveCandidate candidateFromFile(String path, MediaOrigin origin, {bool deleteAfter = false}) {
     final f = File(path);

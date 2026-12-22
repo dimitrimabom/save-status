@@ -8,6 +8,7 @@ import '../../app/theme/tokens.dart';
 import '../../core/actions.dart';
 import '../../core/models/models.dart';
 import '../../core/providers.dart';
+import '../../core/widgets/feedback.dart';
 import '../../core/widgets/media_widgets.dart';
 import '../../core/widgets/state_view.dart';
 import '../viewer/viewer_screen.dart';
@@ -31,6 +32,20 @@ class SharedInboxScreen extends ConsumerWidget {
           onPressed: () => context.canPop() ? context.pop() : context.go(Routes.start),
         ),
         title: Text(tr('Shared to Save Status')),
+        actions: [
+          if (inbox.isNotEmpty)
+            IconButton(
+              tooltip: tr('Delete'),
+              icon: const Icon(Icons.delete_outline_rounded),
+              onPressed: () async {
+                if (!await confirmDelete(context, inbox.length) || !context.mounted) return;
+                ref.read(libraryServiceProvider).discardInbox(inbox);
+                await ref.read(inboxProvider.notifier).refresh();
+                if (!context.mounted) return;
+                context.canPop() ? context.pop() : context.go(Routes.start);
+              },
+            ),
+        ],
       ),
       body: inbox.isEmpty
           ? StateView(
@@ -78,7 +93,12 @@ class SharedInboxScreen extends ConsumerWidget {
                   child: FilledButton.icon(
                     icon: const Icon(Icons.download_rounded, size: 18),
                     label: Text(inbox.length == 1 ? tr('Save 1 item') : tr('Save {n} items', {'n': inbox.length})),
-                    onPressed: () => saveInbox(context, ref, inbox),
+                    onPressed: () async {
+                      await saveInbox(context, ref, inbox);
+                      // All kept: show them in Downloads rather than an empty screen.
+                      final left = ref.read(inboxProvider).value ?? const <InboxItem>[];
+                      if (context.mounted && left.isEmpty) context.go(Routes.downloads);
+                    },
                   ),
                 ),
               ),

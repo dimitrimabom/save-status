@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -785,6 +786,10 @@ class _PageState extends ConsumerState<_Page> {
     if (old.active && !widget.active) {
       _video?.pause();
       _tc.value = Matrix4.identity();
+    } else if (!old.active && widget.active) {
+      // Already loaded as a neighbour page. Otherwise _initVideo starts it once it is ready.
+      final v = _video;
+      if (v != null && v.value.isInitialized) v.play();
     }
   }
 
@@ -799,14 +804,22 @@ class _PageState extends ConsumerState<_Page> {
   Widget build(BuildContext context) {
     final e = widget.entry;
     if (e.isVideo) return _videoView(context);
+    final media = MediaQuery.of(context);
     return Center(
-      // Pinch to zoom (1×–5×); drag to pan once zoomed. Single-finger swipes at 1× go to the pager.
-      child: InteractiveViewer(
-        transformationController: _tc,
-        minScale: 1,
-        maxScale: 5,
-        panEnabled: _zoomedIn,
-        child: Center(child: _photo()),
+      // Pinch to zoom (1×–5×); drag to pan once zoomed. Single-finger swipes at 1× go to the pager:
+      // the endless drag slop stops the zoom area from grabbing a fast flick (pinch is unaffected).
+      child: MediaQuery(
+        data: _zoomedIn
+            ? media
+            : media.copyWith(
+                gestureSettings: const DeviceGestureSettings(touchSlop: double.infinity)),
+        child: InteractiveViewer(
+          transformationController: _tc,
+          minScale: 1,
+          maxScale: 5,
+          panEnabled: _zoomedIn,
+          child: Center(child: _photo()),
+        ),
       ),
     );
   }

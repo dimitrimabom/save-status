@@ -14,6 +14,7 @@ import '../../core/providers.dart';
 import '../../core/services/settings.dart';
 import '../../core/widgets/feedback.dart';
 import '../../core/widgets/media_widgets.dart';
+import '../../core/widgets/ss_card.dart';
 import '../../core/widgets/selection_app_bar.dart';
 import '../../core/widgets/ss_tab_bar.dart';
 import '../../core/widgets/state_view.dart';
@@ -97,6 +98,33 @@ class _DownloadsScreenState extends ConsumerState<DownloadsScreen>
     return list;
   }
 
+  /// Android: media shared from other apps and not saved yet. Without this row, leaving the
+  /// "Shared to Save Status" screen would hide it until the next share.
+  Widget _waitingShares(double margin) {
+    final n = (ref.watch(inboxProvider).value ?? const <InboxItem>[]).length;
+    if (n == 0) return const SizedBox.shrink();
+    final c = context.ss;
+    return Padding(
+      padding: EdgeInsets.fromLTRB(margin, SsSpace.s, margin, 0),
+      child: SsCard(
+        onTap: () => context.push(Routes.shared),
+        semanticLabel: tr('Shared to Save Status'),
+        child: Row(children: [
+          Icon(Icons.move_to_inbox_outlined, color: c.primary700),
+          const SizedBox(width: SsSpace.m),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(tr('Shared to Save Status'), style: SsText.body.copyWith(color: c.textPrimary)),
+              Text(n == 1 ? tr('1 item to save') : tr('{n} items to save', {'n': n}),
+                  style: SsText.bodyS.copyWith(color: c.textSecondary)),
+            ]),
+          ),
+          Icon(Icons.chevron_right_rounded, color: c.textDisabled),
+        ]),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     ref.listen(downloadsRewindProvider, (_, _) => _tabs.index = 0);
@@ -131,6 +159,7 @@ class _DownloadsScreenState extends ConsumerState<DownloadsScreen>
           )
         else
           SsTabBar(controller: _tabs, labels: _tabLabels),
+        if (!ios && !_selecting) _waitingShares(margin),
         // Swipe left / right between All · Photos · Videos.
         Expanded(
           child: EdgeSwipe(

@@ -13,17 +13,16 @@ import '../features/settings/storage_screen.dart';
 import '../features/sources/add_statuses_screen.dart';
 import '../features/sources/connect_sources_screen.dart';
 import '../features/explorer/hidden_statuses_screen.dart';
-import '../features/splash/splash_screen.dart';
 import '../features/viewer/viewer_screen.dart';
+import '../core/services/settings.dart';
 import 'platform.dart';
 import 'shell/app_shell.dart';
 import 'shell/branch_slider.dart';
 
 abstract final class Routes {
-  /// First screen after the splash: Status on Android, Import on iOS.
+  /// First screen once onboarding is done: Status on Android, Import on iOS.
   static String get start => isIosUi ? import : status;
 
-  static const splash = '/splash';
   static const welcome = '/welcome';
   static const onboarding = '/onboarding';
   static const home = '/home'; // retired: kept only so old deep links do not crash
@@ -45,9 +44,9 @@ abstract final class Routes {
 final routerProvider = Provider<GoRouter>((ref) {
   final ios = isIosUi;
   return GoRouter(
-    initialLocation: Routes.splash,
+    // The system splash stays up until this first screen is drawn: no splash screen in Flutter.
+    initialLocation: ref.read(settingsProvider).onboardingDone ? Routes.start : Routes.welcome,
     routes: [
-      GoRoute(path: Routes.splash, builder: (_, _) => SplashScreen()),
       GoRoute(path: Routes.welcome, builder: (_, _) => WelcomeScreen()),
       GoRoute(path: Routes.onboarding, builder: (_, _) => const OnboardingScreen()),
       GoRoute(path: Routes.connect, builder: (_, _) => const ConnectSourcesScreen()),

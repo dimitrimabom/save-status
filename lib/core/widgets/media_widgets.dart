@@ -9,7 +9,7 @@ import '../models/models.dart';
 import '../services/status_service.dart';
 import '../l10n/l10n.dart';
 
-/// Soft tinted placeholder shown while a thumbnail loads (design: pastel tiles + image glyph).
+/// Tinted tile with an image glyph: the media has no thumbnail, or it can't be read.
 class MediaPlaceholder extends StatelessWidget {
   const MediaPlaceholder({super.key, this.index = 0});
   final int index;
@@ -17,14 +17,55 @@ class MediaPlaceholder extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tones = SsBrandColors.mediaPlaceholderTones;
+    final dark = Theme.of(context).brightness == Brightness.dark;
     final tone = tones[index % tones.length];
     return ColoredBox(
-      color: tone,
+      // Same hues in dark mode, dimmed so the tiles do not glare on the black background.
+      color: dark ? Color.alphaBlend(Colors.black.withValues(alpha: 0.74), tone) : tone,
       child: Center(
-        child: Icon(Icons.landscape_rounded, size: 34, color: Colors.black.withValues(alpha: 0.18)),
+        child: Icon(Icons.landscape_rounded,
+            size: 34, color: (dark ? Colors.white : Colors.black).withValues(alpha: 0.18)),
       ),
     );
   }
+}
+
+/// Plain tile shown while a thumbnail loads: same colour as the skeleton, so nothing flashes.
+class MediaLoading extends StatelessWidget {
+  const MediaLoading({super.key});
+
+  @override
+  Widget build(BuildContext context) => ColoredBox(color: context.ss.surfaceSecondary);
+}
+
+/// A thumbnail file: plain tile until it is decoded, then a short fade (none if already decoded).
+class _ThumbFile extends StatelessWidget {
+  const _ThumbFile({required this.path, required this.index, this.cacheWidth = 400});
+  final String path;
+  final int index;
+  final int cacheWidth;
+
+  @override
+  Widget build(BuildContext context) => Image.file(
+        File(path),
+        fit: BoxFit.cover,
+        gaplessPlayback: true,
+        cacheWidth: cacheWidth,
+        frameBuilder: (context, child, frame, sync) {
+          if (sync) return child;
+          return Stack(fit: StackFit.expand, children: [
+            const MediaLoading(),
+            AnimatedOpacity(
+              opacity: frame == null ? 0 : 1,
+              duration: MediaQuery.of(context).disableAnimations
+                  ? Duration.zero
+                  : SsMotion.selection,
+              child: child,
+            ),
+          ]);
+        },
+        errorBuilder: (_, _, _) => MediaPlaceholder(index: index),
+      );
 }
 
 class _Badge extends StatelessWidget {
@@ -227,10 +268,11 @@ class StatusImage extends ConsumerWidget {
       video: status.kind == MediaKind.video,
       modified: status.modifiedAt.millisecondsSinceEpoch,
     )));
+    // Also true while thumbnails are rebuilt after "Clear cache": the old file is gone by then.
+    if (meta.isLoading) return const MediaLoading();
     final path = meta.value?.thumbnailPath;
     if (path == null) return MediaPlaceholder(index: index);
-    return Image.file(File(path),
-        fit: BoxFit.cover, gaplessPlayback: true, cacheWidth: 400, errorBuilder: (_, _, _) => MediaPlaceholder(index: index));
+    return _ThumbFile(path: path, index: index);
   }
 }
 
@@ -262,11 +304,7 @@ class SavedImage extends StatelessWidget {
   Widget build(BuildContext context) {
     final path = item.isVideo ? item.thumbnailPath : item.localPath;
     if (path == null) return MediaPlaceholder(index: index);
-    return Image.file(File(path),
-        fit: BoxFit.cover,
-        gaplessPlayback: true,
-        cacheWidth: cacheWidth,
-        errorBuilder: (_, _, _) => MediaPlaceholder(index: index));
+    return _ThumbFile(path: path, index: index, cacheWidth: cacheWidth);
   }
 }
 
@@ -278,19 +316,20 @@ class InboxImage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (item.kind == MediaKind.video) return MediaPlaceholder(index: index);
-    return Image.file(File(item.path),
-        fit: BoxFit.cover,
-        cacheWidth: 400,
-        errorBuilder: (_, _, _) => MediaPlaceholder(index: index));
+    return _ThumbFile(path: item.path, index: index);
   }
 }
 
 /// Skeleton tiles shown while a scan or import is running (state 7).
 class SkeletonGrid extends StatefulWidget {
-  const SkeletonGrid({super.key, this.columns = 3, this.gap = 4, this.count = 12});
+  const SkeletonGrid(
+      {super.key, this.columns = 3, this.gap = 4, this.count = 12, this.padding});
   final int columns;
   final double gap;
   final int count;
+
+  /// Give the real grid's padding so tiles do not move when the media arrives.
+  final EdgeInsets? padding;
 
   @override
   State<SkeletonGrid> createState() => _SkeletonGridState();
@@ -314,7 +353,7 @@ class _SkeletonGridState extends State<SkeletonGrid> with SingleTickerProviderSt
       label: tr('Looking for statuses…'),
       child: GridView.builder(
         physics: const NeverScrollableScrollPhysics(),
-        padding: EdgeInsets.all(widget.gap + 12),
+        padding: widget.padding ?? EdgeInsets.all(widget.gap + 12),
         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
           crossAxisCount: widget.columns,
           mainAxisSpacing: widget.gap,

@@ -53,7 +53,21 @@ class FakeBridge implements PlatformBridge {
   @override
   Future<int?> freeSpace(String path) async => free;
   @override
-  Stream<void> get inboxChanged => const Stream.empty();
+  Stream<void> get inboxChanged => shares.stream;
+
+  final shares = StreamController<void>.broadcast();
+  bool pendingShare = false;
+  bool? backgroundScan;
+
+  @override
+  Future<bool> takeShare() async {
+    final v = pendingShare;
+    pendingShare = false;
+    return v;
+  }
+
+  @override
+  Future<void> setBackgroundScan(bool enabled) async => backgroundScan = enabled;
 }
 
 class TestEnv {

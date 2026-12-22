@@ -55,7 +55,9 @@ Future<SaveResult> runSave(
   if (result.failed > 0) {
     showFailedSnack(context, result.failed, () => runSave(context, ref, items));
   } else if (result.saved.isNotEmpty) {
-    showSavedSnack(context, result.saved.length, () => context.go('/downloads'),
+    // The screen that saved may be closed by the time "View" is tapped: keep the router itself.
+    final router = GoRouter.of(context);
+    showSavedSnack(context, result.saved.length, () => router.go('/downloads'),
         inGallery: result.galleryFailed == 0);
   }
   return result;

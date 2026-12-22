@@ -17,8 +17,8 @@ import '../../core/widgets/ss_page.dart';
 import '../info/info_screen.dart';
 import '../../core/l10n/l10n.dart';
 
-const appVersion = '1.0.0';
-const appBuild = '1';
+const appVersion = '1.0.1';
+const appBuild = '2';
 
 class _Section extends StatelessWidget {
   const _Section(this.title, this.children);

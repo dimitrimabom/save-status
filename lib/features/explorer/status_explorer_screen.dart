@@ -442,7 +442,14 @@ class _StatusExplorerScreenState extends ConsumerState<StatusExplorerScreen>
     int cols,
     double margin,
   ) {
-    if (st.scanning && st.all.isEmpty) return SkeletonGrid(columns: cols);
+    if (st.scanning && st.all.isEmpty) {
+      return SkeletonGrid(
+        columns: cols,
+        gap: SsLayout.gridGapAndroid,
+        padding: EdgeInsets.symmetric(horizontal: margin),
+        count: cols * 5,
+      );
+    }
 
     // Which sources matter for the current selector.
     final avail = ref.read(availableSourcesProvider);

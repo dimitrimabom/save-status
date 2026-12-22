@@ -1,12 +1,18 @@
-# Only the front card of the mark, centred, at the size of the Flutter splash mark (128 dp). The
-# Flutter splash then animates the back card and the bookmark in, without anything moving.
+# One still splash, drawn by the system from the first frame until the app is ready: the whole
+# mark, centred at 128 dp, and the Altplus credit. Nothing is redrawn or animated by Flutter.
+# After running `dart run flutter_native_splash:create`, the French credit in
+# android/app/src/main/res/drawable-fr-*/ is kept as is (made from altplus-branding-fr.png).
 flutter_native_splash:
   color: "#142D24"
   image: "assets/splash/splash-mark.png"
+  branding: "assets/splash/altplus-branding.png"
+  branding_mode: bottom
+  branding_bottom_padding: 40
   android_12:
     color: "#142D24"
     icon_background_color: "#142D24"
     image: "assets/splash/android12-splash-icon.png"
+    branding: "assets/splash/altplus-branding.png"
   android: true
   ios: true
   web: false

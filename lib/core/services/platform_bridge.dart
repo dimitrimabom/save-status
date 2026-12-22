@@ -55,6 +55,13 @@ abstract class PlatformBridge {
 
   /// Fires when a share intent finished copying into the inbox.
   Stream<void> get inboxChanged;
+
+  /// True once after a share: the "Shared to Save Status" screen must open. A share can start the
+  /// app, in which case the event above is sent before anything listens to it.
+  Future<bool> takeShare();
+
+  /// Turns the periodic look for new statuses (app closed) on or off.
+  Future<void> setBackgroundScan(bool enabled);
 }
 
 class MethodChannelBridge implements PlatformBridge {
@@ -150,4 +157,11 @@ class MethodChannelBridge implements PlatformBridge {
   @override
   Future<int?> freeSpace(String path) async =>
       (await _call<num>('freeSpace', {'path': path}))?.toInt();
+
+  @override
+  Future<bool> takeShare() async => await _call<bool>('takeShare') ?? false;
+
+  @override
+  Future<void> setBackgroundScan(bool enabled) async =>
+      _call<bool>('setBackgroundScan', {'enabled': enabled});
 }

@@ -6,6 +6,7 @@ import '../../app/theme/save_status_theme.dart';
 import '../../app/theme/tokens.dart';
 import '../../core/models/models.dart';
 import '../../core/providers.dart';
+import '../../core/services/status_service.dart';
 import '../../core/widgets/feedback.dart';
 import '../../core/widgets/ss_card.dart';
 import '../../core/l10n/l10n.dart';
@@ -89,6 +90,8 @@ class StorageScreen extends ConsumerWidget {
           action(Icons.cleaning_services_outlined, tr('Clear cache'),
               tr('Removes thumbnails and temporary files. Saved media is not touched.'), () async {
             await svc.clearCache();
+            // The status thumbnails were just deleted: make them again when they are next shown.
+            ref.invalidate(statusMetaProvider);
             if (context.mounted) showInfoSnack(context, tr('Cache cleared'));
           }),
           action(Icons.photo_outlined, tr('Delete all photos'), tr('{n} saved · {size}', {'n': photos.length, 'size': formatBytes(sum(photos))}),

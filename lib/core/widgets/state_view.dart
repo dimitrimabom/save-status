@@ -5,6 +5,11 @@ import '../../app/theme/tokens.dart';
 
 enum StateTone { green, neutral, error, warning }
 
+/// Disc behind a warning icon: pale yellow in light mode, a dim amber in dark mode.
+Color warningTint(BuildContext context) => Theme.of(context).brightness == Brightness.dark
+    ? context.ss.warning.withValues(alpha: 0.16)
+    : const Color(0xFFFCEFCC);
+
 /// The shared empty / error state (spec 03): icon in a 68 dp circle, title, message, one clear
 /// next action and an optional secondary one. A state replaces only the area it concerns.
 class StateView extends StatelessWidget {
@@ -35,17 +40,17 @@ class StateView extends StatelessWidget {
   final Widget? leading;
   final bool compact;
 
-  (Color, Color) _colors(SsColors c) => switch (tone) {
+  (Color, Color) _colors(BuildContext context, SsColors c) => switch (tone) {
         StateTone.green => (c.surfaceSecondary, c.primary700),
         StateTone.neutral => (c.fill, c.textSecondary),
         StateTone.error => (c.error.withValues(alpha: 0.12), c.error),
-        StateTone.warning => (const Color(0xFFFCEFCC), c.warningText),
+        StateTone.warning => (warningTint(context), c.warningText),
       };
 
   @override
   Widget build(BuildContext context) {
     final c = context.ss;
-    final (bg, fg) = _colors(c);
+    final (bg, fg) = _colors(context, c);
     return Center(
       child: SingleChildScrollView(
         padding: EdgeInsets.symmetric(

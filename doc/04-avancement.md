@@ -49,6 +49,6 @@ Tests : 32 (pipeline, détection des sources, onboarding, états 1-5 et 8-15, r�
 3. **M5** : passe accessibilité (TalkBack, VoiceOver, police 200 %), petits écrans 360 dp,
    pliables/tablettes, performance (60 fps à 300 éléments, démarrage à froid < 1,5 s), tests
    d'intégration par plateforme.
-4. **Scan en arrière-plan** (WorkManager, ≥ 1 h) : la notification actuelle part après un scan au
-   premier plan ; le paquet `workmanager` est installé mais pas branché.
+4. ~~Scan en arrière-plan~~ : fait en 1.0.1, en natif (`StatusScanWorker.kt`, WorkManager, toutes
+   les 30 min environ, au plus une notification par heure). Le paquet Dart `workmanager` ne sert plus.
 5. **Décisions ouvertes** : exclusion de la sauvegarde cloud, URLs, langues supplémentaires.

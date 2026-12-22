@@ -5,7 +5,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../models/models.dart';
 import '../providers.dart';
 import 'hidden_statuses.dart';
-import 'notification_service.dart';
 import 'platform_bridge.dart';
 import 'settings.dart';
 
@@ -66,7 +65,7 @@ class StatusSourcesController extends Notifier<StatusesState> {
 
   /// Re-reads every source and rebuilds the status list.
   ///
-  /// [silent] is the live-update mode: no spinner/skeleton, no notification, and the state only
+  /// [silent] is the live-update mode: no spinner/skeleton, and the state only
   /// changes when something actually changed, so lists do not rebuild every few seconds.
   Future<void> refresh({bool silent = false}) async {
     if (!_bridge.supportsStatusSources) {
@@ -148,22 +147,12 @@ class StatusSourcesController extends Notifier<StatusesState> {
     }
     all.sort((a, b) => b.modifiedAt.compareTo(a.modifiedAt));
     if (silent && state.scannedOnce && _sameResult(sources, all)) return;
-    final previous = state.all.map((s) => s.documentUri).toSet();
-    final hadScan = state.scannedOnce && state.sources.values.any((c) => c.isConnected);
     state = StatusesState(
       sources: sources,
       all: all,
       scannedOnce: true,
       updatedAt: DateTime.now(),
     );
-    if (hadScan && !silent) {
-      final hidden = ref.read(hiddenStatusesProvider);
-      final added = all
-          .where((s) =>
-              !previous.contains(s.documentUri) && !hidden.containsKey(statusKey(s.name, s.sizeBytes)))
-          .length;
-      ref.read(notificationServiceProvider).newStatuses(added);
-    }
   }
 
   bool _sameResult(Map<StatusSource, SourceConnection> sources, List<DetectedStatus> all) {

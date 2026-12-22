@@ -138,6 +138,8 @@ const Map<String, String> frStrings = {
   'Newest first': 'Plus récents d’abord',
   'Oldest first': 'Plus anciens d’abord',
   'Hidden statuses ({n})': 'Statuts masqués ({n})',
+  '1 item to save': '1 élément à enregistrer',
+  '{n} items to save': '{n} éléments à enregistrer',
   '{n} new status': '{n} nouveau statut',
   '{n} new statuses': '{n} nouveaux statuts',
   'Up to date · {n} expired': 'À jour · {n} expiré(s)',
@@ -392,9 +394,4 @@ const Map<String, String> frStrings = {
   'Contact': 'Contact',
   'Support details will be listed here once the owner publishes the support address. Browsing and saving always work offline.':
       'Les coordonnées de l’assistance seront indiquées ici dès que le propriétaire publiera l’adresse. Parcourir et enregistrer fonctionnent toujours hors ligne.',
-
-  // ---- Notifications ----
-  'New statuses': 'Nouveaux statuts',
-  'Tells you when a scan finds new statuses.':
-      'Vous prévient quand une analyse trouve de nouveaux statuts.',
 };

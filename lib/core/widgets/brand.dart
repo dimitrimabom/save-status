@@ -48,12 +48,9 @@ class SaveStatusWordmarkHeader extends StatelessWidget {
 }
 
 class AltplusCredit extends StatelessWidget {
-  const AltplusCredit({super.key, this.onDark, this.stacked = false});
+  const AltplusCredit({super.key, this.onDark});
 
   final bool? onDark;
-
-  /// "Developed by" above the logo instead of beside it.
-  final bool stacked;
 
   @override
   Widget build(BuildContext context) {
@@ -61,8 +58,7 @@ class AltplusCredit extends StatelessWidget {
     return Semantics(
       label: tr('Developed by Altplus'),
       excludeSemantics: true,
-      child: Flex(
-        direction: stacked ? Axis.vertical : Axis.horizontal,
+      child: Row(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
@@ -73,8 +69,7 @@ class AltplusCredit extends StatelessWidget {
                 color: dark ? SsBrandColors.splashSubtle : context.ss.textSecondary),
           ),
           const SizedBox.square(dimension: SsSpace.xs),
-          Image.asset(dark ? BrandAssets.altplusOnDark : BrandAssets.altplus,
-              height: stacked ? 20 : 22),
+          Image.asset(dark ? BrandAssets.altplusOnDark : BrandAssets.altplus, height: 22),
         ],
       ),
     );

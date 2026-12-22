@@ -5,6 +5,7 @@ import '../../app/theme/tokens.dart';
 import '../models/models.dart';
 import '../services/library_service.dart';
 import 'app_toast.dart';
+import 'state_view.dart' show warningTint;
 import '../l10n/l10n.dart';
 
 /// Toast: download successful (about 2 s, "View" → Downloads).
@@ -84,7 +85,7 @@ Future<StorageFullChoice> showStorageFullDialog(
   final r = await showDialog<StorageFullChoice>(
     context: context,
     builder: (ctx) => AlertDialog(
-      icon: _dialogIcon(ctx, Icons.storage_rounded, c.warningText, const Color(0xFFFCEFCC)),
+      icon: _dialogIcon(ctx, Icons.storage_rounded, c.warningText, warningTint(ctx)),
       title: Text(tr('Not enough space')),
       content: Text(items == 1 ? tr('Free at least {mb} MB to save these {n} item.', {'mb': mb, 'n': items}) : tr('Free at least {mb} MB to save these {n} items.', {'mb': mb, 'n': items})),
       actions: [
@@ -113,7 +114,8 @@ Future<bool> confirmDelete(BuildContext context, int count) async {
       actions: [
         TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(tr('Cancel'))),
         FilledButton(
-          style: FilledButton.styleFrom(backgroundColor: c.error, foregroundColor: Colors.white),
+          style: FilledButton.styleFrom(
+              backgroundColor: c.error, foregroundColor: Theme.of(ctx).colorScheme.onError),
           onPressed: () => Navigator.pop(ctx, true),
           child: Text(tr('Delete')),
         ),

@@ -7,6 +7,7 @@ import android.graphics.BitmapFactory
 import android.media.MediaMetadataRetriever
 import android.net.Uri
 import android.os.Build
+import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.provider.DocumentsContract
@@ -35,6 +36,20 @@ class MainActivity : FlutterActivity() {
     private var pendingPick: MethodChannel.Result? = null
     private var channel: MethodChannel? = null
 
+    /** A share was copied to the inbox and its screen has not been opened yet. Main thread only. */
+    private var shareReady = false
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        // Android 12+ closes the splash by shrinking and sliding it. Keep the logo still instead:
+        // the whole splash dissolves into the app, which is already drawn underneath.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            splashScreen.setOnExitAnimationListener { splash ->
+                splash.animate().alpha(0f).setDuration(150).withEndAction { splash.remove() }
+            }
+        }
+    }
+
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         val ch = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, channelName)
@@ -47,6 +62,17 @@ class MainActivity : FlutterActivity() {
             }
         }
         handleShareIntent(intent)
+    }
+
+    override fun onStart() {
+        super.onStart()
+        StatusScanWorker.appVisible = true
+        StatusScanWorker.clearNotification(this)
+    }
+
+    override fun onStop() {
+        StatusScanWorker.appVisible = false
+        super.onStop()
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -80,7 +106,7 @@ class MainActivity : FlutterActivity() {
                 }
                 result.success(true)
             }
-            "listChildren" -> async(result) { listChildren(Uri.parse(call.argument<String>("treeUri")!!)) }
+            "listChildren" -> async(result) { StatusFolder.list(contentResolver, Uri.parse(call.argument<String>("treeUri")!!)) }
             "copyTo" -> async(result) {
                 copyTo(Uri.parse(call.argument<String>("uri")!!), call.argument<String>("dest")!!)
             }
@@ -103,6 +129,14 @@ class MainActivity : FlutterActivity() {
                 )
             }
             "freeSpace" -> result.success(File(call.argument<String>("path")!!).usableSpace)
+            "takeShare" -> {
+                result.success(shareReady)
+                shareReady = false
+            }
+            "setBackgroundScan" -> {
+                StatusScanWorker.schedule(this, call.argument<Boolean>("enabled") ?: false)
+                result.success(true)
+            }
             else -> result.notImplemented()
         }
     }
@@ -164,47 +198,6 @@ class MainActivity : FlutterActivity() {
         } catch (_: Exception) {
         }
         r.success(uri.toString())
-    }
-
-    private fun listChildren(tree: Uri): List<Map<String, Any?>>? {
-        val treeId = DocumentsContract.getTreeDocumentId(tree)
-        val children = DocumentsContract.buildChildDocumentsUriUsingTree(tree, treeId)
-        val out = ArrayList<Map<String, Any?>>()
-        val cursor = try {
-            contentResolver.query(
-                children,
-                arrayOf(
-                    DocumentsContract.Document.COLUMN_DOCUMENT_ID,
-                    DocumentsContract.Document.COLUMN_DISPLAY_NAME,
-                    DocumentsContract.Document.COLUMN_MIME_TYPE,
-                    DocumentsContract.Document.COLUMN_SIZE,
-                    DocumentsContract.Document.COLUMN_LAST_MODIFIED,
-                ),
-                null, null, null
-            )
-        } catch (_: Exception) {
-            null
-        } ?: return null
-        cursor.use {
-            while (it.moveToNext()) {
-                val mime = it.getString(2) ?: continue
-                if (!mime.startsWith("image/") && !mime.startsWith("video/")) continue
-                val name = it.getString(1) ?: continue
-                if (name.startsWith(".nomedia")) continue
-                out.add(
-                    mapOf(
-                        "uri" to DocumentsContract.buildDocumentUriUsingTree(
-                            tree, it.getString(0)
-                        ).toString(),
-                        "name" to name,
-                        "mime" to mime,
-                        "size" to it.getLong(3),
-                        "modified" to it.getLong(4),
-                    )
-                )
-            }
-        }
-        return out
     }
 
     // ---- Files -----------------------------------------------------------------------------
@@ -282,6 +275,8 @@ class MainActivity : FlutterActivity() {
 
     private fun handleShareIntent(i: Intent?) {
         if (i == null) return
+        // Reopened from the recent apps list: Android sends the old share again.
+        if (i.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0) return
         val uris = ArrayList<Uri>()
         when (i.action) {
             Intent.ACTION_SEND -> @Suppress("DEPRECATION") (i.getParcelableExtra<Uri>(Intent.EXTRA_STREAM))?.let { uris.add(it) }
@@ -294,6 +289,7 @@ class MainActivity : FlutterActivity() {
         io.execute {
             val dir = File(filesDir, "inbox").apply { mkdirs() }
             var n = 0
+            var copied = 0
             for (u in uris) {
                 try {
                     var name = "shared_${System.currentTimeMillis()}_${n++}"
@@ -307,11 +303,15 @@ class MainActivity : FlutterActivity() {
                     val dest = File(dir, "${System.currentTimeMillis()}_$n" + "_" + name)
                     contentResolver.openInputStream(u)?.use { input ->
                         FileOutputStream(dest).use { input.copyTo(it) }
+                        copied++
                     }
                 } catch (_: Exception) {
                 }
             }
-            main.post { channel?.invokeMethod("inboxChanged", null) }
+            main.post {
+                if (copied > 0) shareReady = true
+                channel?.invokeMethod("inboxChanged", null)
+            }
         }
     }
 }

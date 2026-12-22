@@ -18,8 +18,6 @@ Future<void> pumpApp(WidgetTester tester, TestEnv env) async {
   tester.view.devicePixelRatio = 2.625;
   addTearDown(tester.view.reset);
   await tester.pumpWidget(ProviderScope(overrides: env.overrides, child: const SaveStatusApp()));
-  expect(find.bySemanticsLabel('Developed by Altplus'), findsOneWidget); // splash
-  await tester.pump(const Duration(milliseconds: 1500));
   await tester.pumpAndSettle();
 }
 
@@ -102,6 +100,13 @@ void main() {
   });
 
   group('shell', () {
+    testWidgets('the very first frame is the app itself: no animated splash in Flutter', (tester) async {
+      await boot(tester);
+      await tester.pumpWidget(ProviderScope(overrides: env.overrides, child: const SaveStatusApp()));
+      expect(find.byType(NavigationDestination), findsNWidgets(2));
+      await tester.pumpAndSettle();
+    });
+
     testWidgets('Android: two tabs (Status, Downloads) and Settings behind the three dots', (tester) async {
       await boot(tester);
       await pumpApp(tester, env);
